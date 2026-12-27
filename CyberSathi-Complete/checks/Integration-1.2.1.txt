@@ -1,0 +1,17 @@
+Messaging selector, recheck and OTP alert controls passed
+Hidden status, SMS check, sender + masked message and complaint link checks passed
+Packaged UI passed connection, settings, import, DNS toggle, incident, escaping and complaint bridge checks
+UI checks passed including 8 practice scenarios
+The controls were tested in Chromium with a simulated Android bridge. Notification selection and risk checks used Kotlin fixtures. Physical phone delivery has not been tested.
+
+Earlier integration checks from 1.2.0
+Packaged UI passed connection, settings, import, DNS toggle, incident, escaping and complaint bridge checks
+UI checks passed including 8 practice scenarios
+Passed: role isolation, two-account threshold, duplicate votes, third-party read, withdrawal, expiry, quota
+Live DNS result for example.org: resolved
+Browser automation used headless Chromium with a stubbed Android bridge for the packaged UI. The independent browser preview was tested at 320, 390, 768, 840 and 1024 pixels. The database ran in PGlite. The live lookup used the Kotlin DNS client on the build computer. Physical Android services and hosted Supabase Auth have not been tested.
+Result(status=absent, size=284)
+Live DNS result for example.org: resolved
+Hidden status, SMS check, sender + masked message and complaint link checks passed
+Packaged UI passed connection, settings, import, DNS toggle, incident, escaping and complaint bridge checks
+UI checks passed including 8 practice scenarios

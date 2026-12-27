@@ -1,0 +1,39 @@
+CyberSathi 1.3.0  |  Gmail protection on Android
+
+Direct Gmail checks are optional. A Google Cloud project registered for the installed APK is required. The sample build is not registered or verified by Google. Do not use real private mail for the first test.
+
+1. Install the Android build
+   If you installed a previous APK supplied here, use the matching prebuilt update.
+   If you built it with PowerShell or Android Studio, build the ZIP with the same Windows user and keystore. Keep your current installation if Android rejects an update.
+
+2. In CyberSathi, open Protection > Gmail protection > Google setup details.
+   Copy the SHA-1 fingerprint for your installed build. Local builds usually differ from the downloadable APK.
+   Package name   np.cybersathi.app
+   Prebuilt APK   9A:03:27:00:28:C7:25:3C:5D:E8:D6:2D:AD:7A:75:E1:CC:8E:FC:DD
+
+3. In your own Google Cloud project, enable the Gmail API.
+   https://console.cloud.google.com/apis/library/gmail.googleapis.com
+
+4. Open Google Auth Platform in the same project.
+   https://console.cloud.google.com/auth/overview
+   • Set up Branding with your app name and contact details.
+   • For a personal Gmail demo, select External under Audience, keep the app in Testing, and add your own test Gmail address under Test users.
+   • In Data Access add the restricted scope https://www.googleapis.com/auth/gmail.readonly
+   • In Clients, create an Android OAuth client with the package and SHA-1 from step 2. Use a separate client for each signing certificate. An Android package and fingerprint pair may already belong to another project. In that case use that project or a separate development signing key and device.
+   • No web client secret, app password, personal access token or service account key belongs in this project. The Android Google authorization library identifies the installed app from its package and signing certificate.
+
+5. Use an Android phone with updated Google Play services and a Google account. In CyberSathi tap Connect with Google, choose your test account, review the requested scope, and grant permission only if the project, account and app are yours. It can take several minutes for new Google settings to apply. Testing access can expire after 7 days. Reconnect when prompted.
+   For public release, plan for Google's restricted-scope verification, privacy policy, Limited Use requirements and any applicable security assessment. This is a development build.
+   https://developers.google.com/workspace/gmail/api/auth/scopes
+   https://developers.google.com/identity/authorization/android
+
+6. Allow CyberSathi notifications. For privacy, turn off Gmail's own notifications under Android Settings > Apps > Gmail > Notifications. CyberSathi cannot hide notifications posted by other apps. Direct checks do not require Android Notification Access. When direct Gmail is connected, the optional notification preview scanner skips the Gmail app for all its accounts. Direct checks cover one Google account at a time.
+
+7. Test with fictional mail from a second account. Send only the words “Please send me your OTP” without any real code. Make sure it reaches Inbox and tap Check now. Expect High risk even if the domain passed DMARC. Compare with “Lunch is ready.” Inspect the domain, time and reasons under Recent mail. A missing header may show Unknown. Authentication results come from message headers and can be incomplete or forged. They cannot establish a person's identity or guarantee safety.
+
+8. The first check inspects up to five recent inbox messages. Later checks use Gmail history to find new inbox deliveries. Android schedules network checks roughly every 15 minutes and may defer them under Doze, battery restrictions or after force-stop. Check now starts a manual check. For a backlog, repeat when prompted. An expired Gmail history cursor resets to the latest five and shows a gap warning. Messages removed from Inbox before a check, spam, attachments and some truncated content can be missed. The app cannot guarantee instant alerts.
+
+9. CyberSathi can show generic alerts for new mail or just warnings. Its Gmail notifications have no sender, subject, message or actual code. Multiple messages in a check can share an alert. Open CyberSathi to see the results. Google grants read access to the whole mailbox. The app checks inbox messages on the device without opening embedded links. Large messages may receive only a limited check. No attachment download endpoint is called.
+
+10. Disconnect on this phone stops background checks and clears the encrypted Gmail account reference, cursor, recent message IDs and up to 25 summaries. Saved risk reports contain a local deduplication key and warning reasons. Delete them separately in Reports. Direct Gmail reports are excluded from community votes. No Gmail token is saved by CyberSathi. To revoke Google's grant, use Manage Google permissions or https://myaccount.google.com/connections
+

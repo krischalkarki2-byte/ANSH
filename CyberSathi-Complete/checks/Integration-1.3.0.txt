@@ -1,0 +1,6 @@
+Gmail protected UI, privacy, escaped values, checks, notification controls, disconnect, light/dark and two languages passed at 320, 390, 800px with a simulated bridge.
+Messaging selector, recheck and OTP alert controls passed
+Hidden status, SMS check, sender + masked message and complaint link checks passed
+Packaged UI passed connection, settings, import, DNS toggle, incident, escaping and complaint bridge checks
+UI checks passed including 8 practice scenarios
+Built Android 1.3.0 with Gradle. Verified APK signing certificate matches the supplied 1.2.1 build. Tests use simulated inbox data and a stubbed Android bridge. No live Gmail account, Android device, notification delivery or background scheduling tested.

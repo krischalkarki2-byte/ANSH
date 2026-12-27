@@ -1,0 +1,20 @@
+project_id = "YOUR_SUPABASE_PROJECT_REF"
+
+[api]
+enabled = true
+
+[db]
+major_version = 15
+
+[functions.create-family-invite]
+verify_jwt = true
+[functions.accept-family-invite]
+verify_jwt = true
+[functions.approve-family-connection]
+verify_jwt = true
+[functions.revoke-family-connection]
+verify_jwt = true
+[functions.submit-event]
+verify_jwt = true
+[functions.acknowledge-alert]
+verify_jwt = true

@@ -1,0 +1,64 @@
+CyberSathi 1.3.0  |  Android test build and hackathon guide
+
+INSTALL AND START
+
+If you used the supplied 1.2.1 APK, install CyberSathi-1.3.0.apk over it. Both use the same test key. If you built 1.2.1 yourself, rebuild the new source using your original signing key. Keep the installed app and its reports if Android rejects the update. See ../README-PowerShell.txt or open this folder in Android Studio with JDK 17 and SDK 35. The app ID is np.cybersathi.app, version code 10. The scanner works on Android 8+. Use Android 10+ for the DNS guard and caller ID. Turn off USB debugging after testing.
+
+The browser file CyberSathi-Preview.html demonstrates the screens, practice, local example checks and repeat grouping. It uses simplified rules, browser session storage and no Android permissions. Use sample data. Android is the full implementation.
+
+DIRECT GMAIL CHECKS
+
+See ../GMAIL-SETUP.txt for Google OAuth registration and private mail alerts. This is optional and separate from Android notification access. Checks run locally on one authorized account. The Google Cloud project must enable Gmail API and register this Android signing certificate. Open Protection > Gmail protection > Google setup details to get the SHA-1 of your build. Android can defer periodic checks. Use Check now for a demo. Never give anyone an OTP or Gmail password.
+
+IF AN OTP REQUEST DID NOT TRIGGER A WARNING
+
+1. Open Protection. Turn on SMS previews, allow Notification access and check for Connected. If needed, tap Reconnect. Under SMS app, select the Messaging app that showed the incoming SMS, or use Phone default if it is already correct.
+2. Allow warning notifications and tap Test OTP warning. Look for an Android notification labelled OTP warning test. This checks the detector and warning channel without saving a report. If the banner is missing, check Warning sound & pop-ups, Do Not Disturb and the notification shade.
+3. To check real delivery, close the conversation and use another test phone to text "Please send me your OTP". Do not include a code. Leave the notification in the shade. Check Reports and Protection > Last background check. Expect a high-risk warning even with a saved contact. Only the request is classified. The sender's identity is unverified.
+4. If needed, tap Recheck visible SMS while the notification is still there. This checks up to 20 active notifications from the selected SMS app and can save suspicious messages to Reports. A recently checked notification may return its prior result without another warning. If the preview is hidden, use Check an SMS and paste only the wording without any real code.
+5. If the phone stops sending previews in the background, check the phone's background activity controls for CyberSathi. On some devices these include battery restrictions or autostart. A successful built-in test alone cannot verify incoming delivery.
+
+QUICK DEMO
+
+1. Pick English or नेपाली in the header and use the sun or moon for light or dark mode.
+2. Scan an SMS with "Send me your bank account details." Repeat it. In Reports, filter by Repeat and open the single case with two occurrences. Compare with "Never share your bank details." Try a Romanized Nepali message such as "Bank ko details pathaunu."
+3. Select Email and Try example. Check the reply domain mismatch and the supplied authentication failure. Compare with an ordinary lunch invitation. Header text can be forged. The manual checker does not verify signatures, run attachments or access mailboxes. Results are explainable rules and community matches.
+4. Try Website with https://example.org and turn on the live DNS check. Compare with the reserved example https://esewa-verify.example/login. Cloudflare Security receives only the hostname when you request an online check. The app checks URL structure and DNS responses without opening a suspicious page. A resolved address, HTTPS, or an absence of flags cannot prove safety. A blocking address, missing DNS entry or network error does not establish fraud.
+5. Create an incident from the home button. Inspect private evidence, confirm, close or reopen it. Check the complaint draft without sending it. Keep original screenshots, full URLs, times and other evidence separately for formal complaints. The email draft opens in your email app. The official instructions are at https://cyberbureau.nepalpolice.gov.np/report-cyber-crime/
+6. Share plain text or a URL from another Android app to CyberSathi to prefill the scanner. Check the selected mode and tap Scan now. Home also has an eight-question practice round separate from the reports.
+
+CHECK SMS PROTECTION
+
+1. In Protection, enable Notification access and SMS previews. Confirm that the listener says Connected. Allow Warning notifications and keep notifications on in your default SMS app.
+2. Review Save flagged SMS text. It controls encrypted storage of masked text, independently of scanning. It starts enabled unless you explicitly turned evidence off in a previous build. Turning it off does not delete existing evidence or prevent suspicious sender IDs being saved. Use the separate control for email and call evidence.
+3. Close the messaging conversation. From your own second test phone send the fictional message "Read back your verification code" to your test phone. Open Protection and check the latest background status and timestamp. If flagged, open Reports and review the unverified sender, message and draft. Never use a real code or send a test complaint.
+4. Compare with "Your OTP is 123456. Never share it." This should be checked without a scam report, unless you previously marked that pattern suspicious. A code you did not request can still mean someone is attempting a login. Check the account via the official app.
+5. If the time does not change, first confirm that a new notification actually appeared and access is connected. If Android hides content, no automatic classification can recover it. Select Check an SMS, replace any actual code with dots and paste the wording. Enter the sender shown in the original conversation. Numbers inside a message are never treated as the sender.
+6. The app checks up to 25 recent conversation entries and pairs each structured incoming message with its own sender. Visible OTP requests in summaries or incomplete previews can be flagged without assigning an uncertain sender. Repeated notification updates are suppressed. Visible text may be incomplete. The last check is a status and timestamp, not a log of private messages.
+7. Report evidence is local. Sender labels and numbers can be spoofed. If a name is displayed instead of a number, check the original sender details and use Save sender. Earlier cases with no saved message cannot be reconstructed automatically. Keep original screenshots privately.
+
+BACKGROUND SETUP
+
+Under Protection, allow warning notifications and review Android Notification Access. Android grants broad access. CyberSathi processes previews from the selected default SMS app and, only when enabled, Gmail, Outlook, Samsung Email, Yahoo Mail, Proton Mail, K-9 or Thunderbird. Turn on Email previews explicitly if needed. Direct Gmail checks suspend Gmail notification scanning for all Gmail accounts to prevent duplicate warnings. Check that access says Connected. Send fictional messages from another device with the conversation closed. Hidden, truncated, ongoing, grouped or suppressed notifications can be missed. Android's privacy controls may hide OTPs. Repeated updates of the same notification are suppressed briefly. Caller ID logs incoming numbers only if Android makes them available. It never listens to speech.
+
+The optional DNS guard uses Android's local VPN slot and can replace another VPN. It analyzes supported IPv4 UDP DNS lookups, including background apps. Private DNS, encrypted DNS, cached results and page contents can bypass it. Automatic high-risk DNS blocking is off by default. Turn it off if legitimate traffic is affected. Community matches alone do not block. Test offline warning uses a reserved test address and does not generate a real report.
+
+REPORTS AND PRIVACY
+
+The newest 200 local cases are retained. New occurrences reopen a case. Old cases and their evidence are removed when the limit is exceeded. Existing report IDs are retained on an in-place update. Pre-upgrade reports without a pattern key stay separate. App-private summaries include status, times, reasons, domain where applicable and a pattern digest. Manually saved details use Android Keystore encryption. Flagged SMS sender IDs are encrypted locally even when message storage is disabled. Review the unverified sender in the report. Add a missing number from the original SMS. Grouped cases retain up to 50 distinct SMS sender entries. The complaint draft includes these entries. Message body capture remains optional. Redaction is best effort. Do not enter real secrets. Manual notes are retained on grouped alerts, with later manual entries able to replace fields. Each case is a summary, not a complete forensic archive. Review evidence and recipients before using external apps. No police complaint is sent automatically.
+
+COMMUNITY REPORTS ACROSS PHONES
+
+Local mode works immediately. Shared matching requires a Supabase project that you control. No hosted project, credentials, real reports or user accounts are bundled.
+
+1. In your Supabase SQL editor run extras/supabase/migrations/002_community.sql. The community migration stands alone. The optional family dashboard also needs migration 001 and the Edge Functions documented in extras/supabase/README.md.
+2. Open Protection > Community & family. Enter your https://PROJECTREF.supabase.co URL and sb_publishable_... public client key. Never use an administrator, service-role or secret key. Alternatively configure both properties in local.properties before building. Use a dedicated project and unique test passwords.
+3. Register separate accounts, confirm email if required, sign in and enable Community matching on each phone. Sync now fetches changes. Supabase Auth, public schema RPC access and a working network are required.
+4. On two test accounts manually report the same fictional SMS of 20+ characters, for example "The violet parcel waits by the gate." Sync both. On a third account sync, then scan that same text. A new local review should show the community count even if no local fraud rule fired. A repeat updates its case. Verify in a private test project only. Withdraw confirmations and sync before deleting test cases.
+5. The server counts distinct signed-in accounts per SHA-256 pattern for 30 days. Two votes qualify. The most recent 2,000 qualifying patterns are downloaded. A cache older than 24 hours stops contributing. Sync runs on resume, after votes, on request and periodically when Android schedules it. Offline changes remain queued while enabled. The current sync status reports failures. Refresh on app launch after restarting a device.
+6. The feed gets account-linked hashes for explicit eligible reports. Website matching uses the exact normalized hostname. SMS and email matching use separate normalized text patterns with long digit runs replaced. Very short messages, calls, notes and automatic detections do not independently cast votes. Confirm a detected item to contribute it. A shared pattern or guessed hash can reveal information. Multiple accounts can be controlled by one person. Verify before acting. Votes are rate-limited to 30 distinct patterns per day per account. Production use needs moderation, abuse controls and a reviewed retention policy.
+7. Deleting local data does not retract votes. Withdraw and sync first. Disabling the feed or signing out clears pending changes and cached matches. Expired server votes are excluded from the feed and cleaned on the next report operation. Opt-in family alerts are separate and only send high-risk SMS metadata to approved family members.
+
+DEVELOPMENT
+
+The UI lives in frontend. Run python frontend/pack.py after edits. This regenerates the standalone preview and the Android app asset. The Android WebView loads only the packaged document with network access disabled. The Android layer handles network requests. Engine source is included. No external AI provider or mail credentials are required. Kotlin regression entry points are in checks. The community test uses PGlite with an emulated Supabase identity for local tests only.

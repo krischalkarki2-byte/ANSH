@@ -1,0 +1,63 @@
+Case 1: HIGH, 91 available
+Case 2: HIGH, 91 available
+Case 3: HIGH, 91 available
+Case 4: MEDIUM, 91 available
+Case 5: LOW, 91 available
+Case 6: LOW, 91 available
+Case 7: HIGH, 91 available
+Case 8: HIGH, 91 available
+Verdict(domain=dgwad.buzz, reasons=[], alert=false)
+Verdict(domain=www.dgwad.buzz, reasons=[], alert=false)
+Verdict(domain=dgwad.buzz.example, reasons=[], alert=false)
+Verdict(domain=example.org, reasons=[], alert=false)
+Verdict(domain=google.com, reasons=[], alert=false)
+Verdict(domain=esewa.com.np, reasons=[], alert=false)
+Verdict(domain=esewa-verify.example, reasons=[Possible institution lookalike, Possible esewa impersonation. Expected esewa.com.np.], alert=true)
+Verdict(domain=bank.gov.np.other.example, reasons=[Possible institution lookalike, Suspicious domain structure or account request.], alert=true)
+Verdict(domain=verify-login.click, reasons=[Suspicious domain structure or account request.], alert=true)
+Verdict(domain=deception.example, reasons=[User information obscures the destination, The address contains a misleading sign-in prefix.], alert=true)
+DNS packet checks passed
+Bank, email, redaction, grouping and DNS assertions passed
+Sender checks passed
+Web checks passed
+HIGH Read back your verification code
+HIGH O.T.P. malai pathau
+HIGH Pass me the OTP. Reply with it now
+HIGH Your security code is 654321. Forward it to me.
+HIGH Please share your one-time code
+HIGH Never share your OTP. But send it to me now.
+HIGH Tell me your 6-digit code
+HIGH ओटिपी बताउनुहोस्
+HIGH मलाई कोड पठाउनुहोस्।
+HIGH Urgent! Send OTP now.
+HIGH OTP dinus
+HIGH Send your bank details and OTP immediately.
+HIGH Do not tell anyone. Reply with your login code
+HIGH Send O​TP
+HIGH Share your SMS code
+LOW Your OTP is 123456. Never share it.
+LOW Your verification code is 998822.
+LOW Never share your OTP or password
+LOW We never ask you to share your OTP
+LOW Your OTP is 124578. Do not share this code with anyone.
+LOW तपाईंको ओटीपी १२३४५६ हो। कसैलाई नदिनुहोस्।
+LOW OTP share nagarnu
+LOW We will send you an OTP.
+LOW Your code is 123456. It expires in 5 minutes.
+LOW Please send me your lunch order
+LOW Never send an OTP even if someone asks.
+OTP checks passed
+Notification selection and attribution checks passed
+Notification variant 1 => HIGH
+Notification variant 2 => HIGH
+Notification variant 3 => HIGH
+Notification variant 4 => HIGH
+Notification variant 5 => HIGH
+Notification variant 6 => HIGH
+Notification variant 7 => HIGH
+Notification variant 8 => HIGH
+Notification variant 9 => HIGH
+OTP request, sender separation, hidden content, benign controls and duplicate window passed
+Gmail content, HTML, SPF/DKIM/DMARC, duplicate and unaligned headers, privacy and benign controls passed
+Expired cursor recovery and account mismatch checks passed
+Gmail history cursor, pagination, duplicate suppression, metadata fallback, removed mail, outbox exclusion and API errors passed

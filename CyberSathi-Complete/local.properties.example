@@ -1,0 +1,4 @@
+# Android Studio normally writes sdk.dir for your computer. Keep that line in local.properties.
+# Add these two values for optional family-account and metadata-sync features.
+supabase.url=https://YOUR_PROJECT_REF.supabase.co
+supabase.anonKey=YOUR_PUBLISHABLE_OR_ANON_KEY
